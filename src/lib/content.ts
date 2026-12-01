@@ -51,7 +51,7 @@ export type Product = {
   name: string;
   price: number;
   image: string;
-  desc: string;
+  desc?: string;
   note?: string;
   tag?: string;
 };
@@ -221,6 +221,27 @@ export const CATEGORIES: Category[] = [
         price: 36,
         image: "p-garlic",
         desc: "לחמניות שום רכות עם עשבי תיבול, נתלשות ביד.",
+      },
+    ],
+  },
+  {
+    id: "hot",
+    title: "מנות חמות",
+    blurb: "מגשים חמים לאירוח, לשבת או לארוחה משפחתית.",
+    products: [
+      {
+        id: "pasta",
+        name: "מגש פסטה",
+        price: 120,
+        image: "p-pasta",
+        note: "רוזה, שמנת פטריות, שמנת פסטו או עגבניות",
+      },
+      {
+        id: "shakshuka",
+        name: "שקשוקה",
+        price: 180,
+        image: "p-shakshuka",
+        note: "10 מנות + חצי בגט",
       },
     ],
   },
