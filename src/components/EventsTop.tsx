@@ -22,8 +22,17 @@ export default function EventsTop() {
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (label: string) =>
     setPicked((p) => (p.includes(label) ? p.filter((x) => x !== label) : [...p, label]));
+  const [other, setOther] = useState(false);
+  const [otherText, setOtherText] = useState("");
+  const otherInput = useRef<HTMLInputElement>(null);
   const phrases = EVENTS.occasions.filter((o) => picked.includes(o.label)).map((o) => o.phrase);
+  if (other && otherText.trim()) phrases.push(otherText.trim());
   const href = waLink(eventsMessage(phrases));
+
+  // כשפותחים "אירוע אחר" הסמן קופץ ישר לשדה
+  useEffect(() => {
+    if (other) otherInput.current?.focus();
+  }, [other]);
 
   /* ---------- קרוסלה ---------- */
   const [active, setActive] = useState(0);
@@ -83,7 +92,37 @@ export default function EventsTop() {
               </li>
             );
           })}
+          <li>
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={other}
+              aria-controls="other-event"
+              onClick={() => setOther((v) => !v)}
+            >
+              <span className="chip-check" aria-hidden="true">
+                ✓
+              </span>
+              {EVENTS.other.label}
+            </button>
+          </li>
         </ul>
+
+        {other && (
+          <div className="other-event" id="other-event">
+            <label htmlFor="other-event-input">{EVENTS.other.fieldLabel}</label>
+            <input
+              id="other-event-input"
+              ref={otherInput}
+              type="text"
+              maxLength={60}
+              autoComplete="off"
+              placeholder={EVENTS.other.placeholder}
+              value={otherText}
+              onChange={(e) => setOtherText(e.target.value)}
+            />
+          </div>
+        )}
 
         <a className="btn btn-light" href={href} target="_blank" rel="noopener">
           <WhatsAppIcon className="ico" />
