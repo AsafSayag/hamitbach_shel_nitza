@@ -109,7 +109,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "cakes",
     title: "עוגות מיוחדות",
-    blurb: "עוגות גדולות לשולחן שבת, לאירוח וליום הולדת.",
+    blurb: "עוגות מיוחדות לשולחן שבת, לאירוח וליום הולדת.",
     products: [
       {
         id: "crumb",
@@ -264,9 +264,11 @@ export const CATEGORIES: Category[] = [
       {
         id: "puffs",
         name: "פחזניות",
-        price: 40,
+        price: 140,
         image: "p-puffs",
-        desc: "פחזניות אווריריות במילוי קרם, עם אבקת סוכר.",
+        desc: "מארז של 20 פחזניות אווריריות במילוי קרם, עם אבקת סוכר.",
+        note: "20 יח׳",
+        tag: "מארז",
       },
     ],
   },
