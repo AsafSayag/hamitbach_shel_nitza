@@ -164,7 +164,7 @@ export default function Menu() {
               <h3 id="sheet-title" className="h3">
                 {open.name}
               </h3>
-              <p className="sheet-desc">{open.desc}</p>
+              {open.desc && <p className="sheet-desc">{open.desc}</p>}
               {open.note && <p className="sheet-note">{open.note}</p>}
               <div className="sheet-foot">
                 <Price value={open.price} />

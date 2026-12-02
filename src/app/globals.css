@@ -1304,6 +1304,41 @@ details[open] .faq-plus::after {
   margin-inline-end: 0.35rem;
 }
 
+.other-event {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 24rem;
+  margin: -0.75rem 0 1.75rem;
+}
+
+.other-event label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffd9e2;
+}
+
+.other-event input {
+  min-height: 2.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #fff;
+  background: #fff;
+  color: var(--rose-700);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.other-event input::placeholder {
+  color: rgba(74, 45, 42, 0.45);
+  font-weight: 400;
+}
+
+.other-event input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .events .chip:focus-visible,
 .events .carousel-btn:focus-visible,
 .events .carousel-dot:focus-visible {

@@ -51,7 +51,7 @@ export type Product = {
   name: string;
   price: number;
   image: string;
-  desc: string;
+  desc?: string;
   note?: string;
   tag?: string;
 };
@@ -134,12 +134,12 @@ export const CATEGORIES: Category[] = [
         desc: "שכבות ביסקוויט וגבינה עם ציפוי שוקולד.",
       },
       {
-        id: "birthday",
-        name: "עוגת שוקולד יום הולדת",
+        id: "birthday-custom",
+        name: "עוגת יום הולדת עם הקדשה",
         price: 75,
-        image: "p-birthday",
-        desc: "עוגת שוקולד מלבנית עם סוכריות צבעוניות, בדיוק כמו שילדים אוהבים.",
-        note: "מלבנית",
+        image: "p-birthday-custom",
+        desc: "עוגת שוקולד מלבנית עם סוכריות צבעוניות, לבבות וכיתוב אישי לבחירתכם.",
+        note: "כיתוב אישי",
       },
       {
         id: "orange",
@@ -225,6 +225,29 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
+    id: "hot",
+    title: "מנות חמות",
+    blurb: "מגשים חמים לאירוח, לשבת או לארוחה משפחתית.",
+    products: [
+      {
+        id: "pasta",
+        name: "מגש פסטה",
+        price: 120,
+        image: "p-pasta",
+        desc: "מגש פסטה חם ברוטב לבחירתכם. מספיק ל-7 מנות.",
+        note: "רוזה, שמנת פטריות, שמנת פסטו או עגבניות",
+      },
+      {
+        id: "shakshuka",
+        name: "שקשוקה",
+        price: 180,
+        image: "p-shakshuka",
+        desc: "שקשוקה חמה במגש, מספיקה ל-7 מנות, עם חצי בגט לכל מנה.",
+        note: "7 מנות + חצי בגט",
+      },
+    ],
+  },
+  {
     id: "desserts",
     title: "קינוחים",
     blurb: "קינוחים אישיים שנראים טוב על כל שולחן.",
@@ -268,6 +291,12 @@ export const EVENTS = {
     { label: "הפרשות חלה", phrase: "הפרשת חלה" },
     { label: "מסיבות רווקות", phrase: "מסיבת רווקות" },
   ],
+  // הצ׳יפ האחרון: פותח שדה שבו הגולש כותב בעצמו מה הוא חוגג
+  other: {
+    label: "אירוע אחר",
+    fieldLabel: "מה חוגגים?",
+    placeholder: "למשל: ברית, בר מצווה, מסיבת פרישה",
+  },
   // התמונות של הקרוסלה. הראשונה ברשימה היא זו שרואים ראשונה.
   slides: [
     { image: "e-table", alt: "שולחן אירוח עם מגשי מאפים, ירקות ועוגות מהמטבח של ניצה", w: 1400, h: 1050 },
