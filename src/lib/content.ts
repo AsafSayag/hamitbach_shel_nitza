@@ -234,6 +234,7 @@ export const CATEGORIES: Category[] = [
         name: "מגש פסטה",
         price: 120,
         image: "p-pasta",
+        desc: "מגש פסטה חם ברוטב לבחירתכם. מספיק ל-7 מנות.",
         note: "רוזה, שמנת פטריות, שמנת פסטו או עגבניות",
       },
       {
@@ -241,7 +242,8 @@ export const CATEGORIES: Category[] = [
         name: "שקשוקה",
         price: 180,
         image: "p-shakshuka",
-        note: "10 מנות + חצי בגט",
+        desc: "שקשוקה חמה במגש, מספיקה ל-7 מנות, עם חצי בגט לכל מנה.",
+        note: "7 מנות + חצי בגט",
       },
     ],
   },
