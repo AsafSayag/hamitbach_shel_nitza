@@ -1,5 +1,7 @@
 // כל התוכן של האתר במקום אחד. משנים כאן טקסט, מחיר או תמונה והדף מתעדכן.
 
+import type { ImageName } from "./images";
+
 export const BUSINESS = {
   name: "המטבח של ניצה",
   tagline: "מהמטבח שלי אל השולחן שלכם",
@@ -50,7 +52,7 @@ export type Product = {
   id: string;
   name: string;
   price: number;
-  image: string;
+  image: ImageName;
   desc?: string;
   note?: string;
   tag?: string;
@@ -309,7 +311,7 @@ export const EVENTS = {
     { image: "e-fruit", alt: "מגש פירות העונה", w: 1000, h: 1000 },
     { image: "e-bourekas", alt: "מגש בורקסים", w: 1000, h: 1000 },
     { image: "e-veg", alt: "פלטת ירקות חתוכים", w: 1000, h: 1000 },
-  ],
+  ] satisfies { image: ImageName; alt: string; w: number; h: number }[],
   trays: [
     {
       title: "מאפים וכריכים",
@@ -343,7 +345,7 @@ export const EVENTS = {
     { image: "e-veg", alt: "פלטת ירקות חתוכים" },
     { image: "e-fruit", alt: "מגש פירות העונה" },
     { image: "e-rolls", alt: "לחמניות אפויות עם שומשום" },
-  ],
+  ] satisfies { image: ImageName; alt: string }[],
 };
 
 export const ABOUT = {

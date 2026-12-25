@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EVENTS, eventsMessage, waLink } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
 import { Sparkle, WhatsAppIcon } from "./Icons";
 
 const FIRST_DELAY = 1500; // כמה זמן רואים את התמונה הראשונה לפני ההחלפה הראשונה
@@ -97,7 +99,7 @@ export default function EventsTop() {
               type="button"
               className="chip"
               aria-pressed={other}
-              aria-controls="other-event"
+              aria-controls={other ? "other-event" : undefined}
               onClick={() => setOther((v) => !v)}
             >
               <span className="chip-check" aria-hidden="true">
@@ -171,12 +173,12 @@ export default function EventsTop() {
                 aria-hidden={d !== 0}
                 onClick={() => d !== 0 && near && go(d > 0 ? 1 : -1)}
               >
-                <img
-                  src={`/images/${s.image}.webp`}
+                <Image
+                  src={IMAGES[s.image]}
                   alt={d === 0 ? s.alt : ""}
                   width={s.w}
                   height={s.h}
-                  loading="lazy"
+                  sizes="(min-width: 900px) 370px, 70vw"
                   draggable={false}
                 />
               </figure>

@@ -10,6 +10,8 @@ type Props = {
   width: number;
   height: number;
   className?: string;
+  /** לסרטון שנמצא רחוק מתחת לפתיח: הקובץ יורד רק כשהגולש מתקרב אליו, ועד אז רואים את תמונת הפתיחה. */
+  lazy?: boolean;
 };
 
 function motionOff() {
@@ -24,7 +26,7 @@ function motionOff() {
  * מתנגן אוטומטית כל עוד הוא על המסך, גם במובייל, ועוצר כשיוצאים ממנו.
  * יש כפתור עצירה, ומי שביקש "בלי אנימציות" רואה תמונה ומפעיל בעצמו.
  */
-export default function AutoVideo({ name, label, width, height, className }: Props) {
+export default function AutoVideo({ name, label, width, height, className, lazy = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const userPaused = useRef(false);
@@ -54,6 +56,20 @@ export default function AutoVideo({ name, label, width, height, className }: Pro
     );
     io.observe(v);
 
+    // סרטון "עצל": מתחילים להוריד אותו מסך אחד לפני שהוא נכנס לתצוגה, כדי שיתנגן מיד כשמגיעים אליו
+    let near: IntersectionObserver | null = null;
+    if (lazy && !motionOff()) {
+      near = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          v.preload = "auto";
+          near?.disconnect();
+        },
+        { rootMargin: "100% 0px" },
+      );
+      near.observe(v);
+    }
+
     // מצב חיסכון בסוללה חוסם ניגון אוטומטי: מנסים שוב בנגיעה הראשונה במסך ובחזרה לדף
     const onGesture = () => {
       if (v.paused) tryPlay();
@@ -66,11 +82,12 @@ export default function AutoVideo({ name, label, width, height, className }: Pro
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       io.disconnect();
+      near?.disconnect();
       document.removeEventListener("touchend", onGesture);
       document.removeEventListener("click", onGesture);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [lazy]);
 
   function toggle(e: React.MouseEvent) {
     e.stopPropagation();
@@ -93,11 +110,11 @@ export default function AutoVideo({ name, label, width, height, className }: Pro
         poster={`/video/${name}.webp`}
         width={width}
         height={height}
-        autoPlay
+        autoPlay={!lazy}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload={lazy ? "none" : "metadata"}
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
