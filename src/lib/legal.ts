@@ -93,7 +93,7 @@ export const LEGAL: Record<LegalId, LegalDoc> = {
   accessibility: {
     id: "accessibility",
     title: "הצהרת נגישות",
-    updated: UPDATED,
+    updated: "דצמבר 2026",
     sections: [
       {
         heading: "הגישה שלנו",
@@ -113,6 +113,7 @@ export const LEGAL: Record<LegalId, LegalDoc> = {
         heading: "נתקלתם בבעיה?",
         body: [
           `אם משהו באתר לא נגיש לכם, נשמח לדעת ולתקן. ${CONTACT} אפשר גם להזמין ישירות בטלפון, בלי האתר.`,
+          `רכזת הנגישות: ניצה, טלפון ${PHONE}.`,
         ],
       },
     ],
