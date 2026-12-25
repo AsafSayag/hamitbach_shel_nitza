@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fredoka, Assistant } from "next/font/google";
 import "./globals.css";
 import { BUSINESS } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
 const display = Fredoka({
   variable: "--font-display",
@@ -22,6 +23,8 @@ const description =
   "עוגות, עוגיות, קינוחים ומגשי אירוח חלביים בעבודת יד. מטבח כשר, כל המוצרים בכשרות בד״ץ. איסוף מנתניה והזמנה פשוטה בוואטסאפ.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title,
   description,
   openGraph: {
@@ -29,6 +32,7 @@ export const metadata: Metadata = {
     description,
     locale: "he_IL",
     type: "website",
+    url: "/",
     siteName: BUSINESS.name,
     images: [{ url: "/images/h-cups.webp", width: 1100, height: 1400 }],
   },
@@ -44,10 +48,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Bakery",
   name: BUSINESS.name,
+  url: `${SITE_URL}/`,
   slogan: BUSINESS.tagline,
   description,
   telephone: "+" + BUSINESS.phoneIntl,
-  image: "/images/logo.webp",
+  image: `${SITE_URL}/images/logo.webp`,
   priceRange: "₪₪",
   servesCuisine: ["מאפים", "קינוחים", "מגשי אירוח חלביים"],
   address: {

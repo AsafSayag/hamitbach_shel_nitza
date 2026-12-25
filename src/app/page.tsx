@@ -1,10 +1,13 @@
+import Image from "next/image";
 import AutoVideo from "@/components/AutoVideo";
+import BrandLink from "@/components/BrandLink";
 import A11yWidget from "@/components/A11yWidget";
 import EventsTop from "@/components/EventsTop";
 import HeaderCta from "@/components/HeaderCta";
 import Legal from "@/components/Legal";
 import Menu from "@/components/Menu";
 import { FactIcon, Heart, InstagramIcon, WhatsAppIcon } from "@/components/Icons";
+import { IMAGES } from "@/lib/images";
 import { ABOUT, BUSINESS, EVENTS, FACTS, FAQ, HERO, HOW, NAV, TESTIMONIALS, WA } from "@/lib/content";
 
 export default function Home() {
@@ -20,10 +23,10 @@ export default function Home() {
 
       <header className="top">
         <div className="container top-in">
-          <a className="brand" href="#" aria-label={BUSINESS.name}>
-            <img src="/images/logo.webp" alt="" width={720} height={720} />
+          <BrandLink label={BUSINESS.name}>
+            <Image src={IMAGES.logo} alt="" width={720} height={720} sizes="44px" loading="eager" />
             <span>{BUSINESS.name}</span>
-          </a>
+          </BrandLink>
           <nav className="nav" aria-label="ניווט ראשי">
             {NAV.map((n) => (
               <a key={n.href} href={n.href}>
@@ -63,7 +66,15 @@ export default function Home() {
 
             <div className="hero-art">
               <div className="arch arch-main">
-                <img src="/images/h-cups.webp" alt="" width={1100} height={1400} fetchPriority="high" />
+                <Image
+                  src={IMAGES["h-cups"]}
+                  alt=""
+                  width={1100}
+                  height={1400}
+                  sizes="(max-width: 520px) 62vw, 336px"
+                  preload
+                  fetchPriority="high"
+                />
               </div>
               <AutoVideo
                 className="arch arch-side"
@@ -72,7 +83,15 @@ export default function Home() {
                 width={540}
                 height={942}
               />
-              <img className="hero-seal" src="/images/logo.webp" alt="" width={720} height={720} />
+              <Image
+                className="hero-seal"
+                src={IMAGES.logo}
+                alt=""
+                width={720}
+                height={720}
+                sizes="(max-width: 520px) 32vw, 164px"
+                loading="eager"
+              />
               <Heart className="float-heart fh1" />
               <Heart className="float-heart fh2" />
             </div>
@@ -150,6 +169,7 @@ export default function Home() {
               <AutoVideo
                 className="trays-video"
                 name="event-table"
+                lazy
                 label="שולחן אירוח ערוך: מאפים, פלטת ירקות, לחם שום ועוגות"
                 width={540}
                 height={960}
@@ -159,7 +179,13 @@ export default function Home() {
             <ul className="gallery">
               {EVENTS.gallery.map((g) => (
                 <li key={g.image}>
-                  <img src={`/images/${g.image}.webp`} alt={g.alt} width={1000} height={1000} loading="lazy" />
+                  <Image
+                    src={IMAGES[g.image]}
+                    alt={g.alt}
+                    width={1000}
+                    height={1000}
+                    sizes="(min-width: 1180px) 265px, (min-width: 760px) 23vw, 46vw"
+                  />
                 </li>
               ))}
             </ul>
@@ -170,7 +196,13 @@ export default function Home() {
         <section id="about" className="section about">
           <div className="container about-in">
             <div className="about-photo">
-              <img src="/images/a-nitza.webp" alt="ניצה, בעלת המטבח של ניצה" width={800} height={800} loading="lazy" />
+              <Image
+                src={IMAGES["a-nitza"]}
+                alt="ניצה, בעלת המטבח של ניצה"
+                width={800}
+                height={800}
+                sizes="(min-width: 860px) 256px, 224px"
+              />
             </div>
             <div className="about-copy">
               <p className="eyebrow">{ABOUT.eyebrow}</p>
@@ -185,6 +217,7 @@ export default function Home() {
             <AutoVideo
               className="about-video"
               name="hands"
+              lazy
               label="ניצה מזלפת בלילה לתבנית"
               width={540}
               height={960}
@@ -248,7 +281,7 @@ export default function Home() {
         {/* ---------- Final CTA ---------- */}
         <section className="cta">
           <div className="container cta-in">
-            <img className="cta-seal" src="/images/logo.webp" alt="" width={720} height={720} loading="lazy" />
+            <Image className="cta-seal" src={IMAGES.logo} alt="" width={720} height={720} sizes="152px" />
             <h2 className="h2">בא לכם משהו טוב?</h2>
             <p className="lead">שולחים הודעה, סוגרים מה ומתי, ובאים לאסוף.</p>
             <a className="btn btn-primary btn-lg" href={WA.general} target="_blank" rel="noopener">

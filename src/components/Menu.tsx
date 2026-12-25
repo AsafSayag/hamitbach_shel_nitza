@@ -1,8 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, PROMO, WA, type Product } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
 import { Sparkle, WhatsAppIcon } from "./Icons";
+
+// How wide a product photo is drawn, so the browser fetches a file of that size and not the 900px original.
+// Follows the .grid rules in globals.css: 2 columns on phones, 3 from 700px, and from 1040px by the number of products.
+function cardSizes(count: number) {
+  if (count === 2) return "(min-width: 700px) 304px, 46vw";
+  const desktop = count === 5 ? "210px" : count === 6 ? "350px" : "260px";
+  return `(min-width: 1040px) ${desktop}, (min-width: 700px) 31vw, 46vw`;
+}
 
 function Price({ value }: { value: number }) {
   return (
@@ -105,21 +115,23 @@ export default function Menu() {
                     type="button"
                     className="card-open"
                     onClick={() => setOpen(p)}
-                    aria-label={`${p.name}, לפרטים נוספים`}
+                    aria-label={`${[p.tag, p.name, p.note].filter(Boolean).join(" ")}, לפרטים נוספים`}
                   >
                     <span className="card-img">
-                      <img
-                        src={`/images/${p.image}.webp`}
+                      <Image
+                        src={IMAGES[p.image]}
                         alt={p.name}
                         width={900}
                         height={1125}
-                        loading="lazy"
-                        decoding="async"
+                        sizes={cardSizes(cat.products.length)}
                       />
                       {p.tag && <span className="card-tag">{p.tag}</span>}
                     </span>
+                    {/* The spaces between the parts draw nothing (flex columns). They keep the words apart
+                        for tools that read the button's text, so it matches the aria-label word for word. */}{" "}
                     <span className="card-body">
                       <span className="card-name">{p.name}</span>
+                      {p.note && " "}
                       {p.note && <span className="card-note">{p.note}</span>}
                     </span>
                   </button>
@@ -130,7 +142,7 @@ export default function Menu() {
                       href={WA.product(p.name)}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`להזמנת ${p.name} בוואטסאפ`}
+                      aria-label={`להזמנה בוואטסאפ: ${p.name}`}
                     >
                       <WhatsAppIcon className="ico" />
                       להזמנה
@@ -158,7 +170,14 @@ export default function Menu() {
               ×
             </button>
             <div className="sheet-img">
-              <img src={`/images/${open.image}.webp`} alt={open.name} width={900} height={1125} />
+              <Image
+                src={IMAGES[open.image]}
+                alt={open.name}
+                width={900}
+                height={1125}
+                sizes="(min-width: 760px) 432px, 100vw"
+                loading="eager"
+              />
             </div>
             <div className="sheet-body">
               <h3 id="sheet-title" className="h3">
